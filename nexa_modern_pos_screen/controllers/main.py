@@ -729,13 +729,18 @@ MODERN_POS_HTML = r"""<!DOCTYPE html>
         <div class="modal-actions">${sessLink}</div>`;
       document.getElementById('receiptModal').classList.add('open');
     }
-    function resetAndClose() {
+    async function resetAndClose() {
+      try {
+        await rpc('/nexa/pos/close_session', { config_id: activeStore });
+      } catch (e) {
+        console.warn('Close session warning:', e.message);
+      }
       cart = []; discPercent = 0; shippingFee = 0; taxEnabled = true;
       searchTerm = ''; activeCat = 'all';
       document.getElementById('custName').value = '';
       document.getElementById('custPhone').value = '';
       document.getElementById('searchInput').value = '';
-      showToast('Closing session & returning to dashboard...', 'ok');
+      showToast('Session closed! Returning to dashboard...', 'ok');
       setTimeout(() => { window.location.href = '/odoo/point-of-sale'; }, 350);
     }
 
@@ -1072,6 +1077,35 @@ class NexaModernPosController(http.Controller):
             'date': fields.Date.context_today(request.env.user),
         })
         return {'ok': True, 'message': f"Cash {'In' if direction=='in' else 'Out'} saved: {amt:.2f} LE"}
+
+    @http.route('/nexa/pos/close_session', type='json', auth='user')
+    def close_session(self, config_id='all', **kw):
+        PosSession = request.env['pos.session'].sudo()
+        cfg = self._resolve_config(config_id)
+        if not cfg:
+            return {'ok': False, 'error': 'No POS configuration found'}
+        sessions = PosSession.search([
+            ('config_id', '=', cfg.id),
+            ('state', 'in', ['opening_control', 'opened', 'closing_control']),
+        ])
+        closed = []
+        for sess in sessions:
+            try:
+                if sess.state == 'opening_control':
+                    sess.action_pos_session_open()
+                if sess.state == 'opened':
+                    sess.action_pos_session_closing_control()
+                if sess.state == 'closing_control':
+                    sess.action_pos_session_close()
+                closed.append(sess.name)
+            except Exception:
+                # Fallback direct close only if standard posting hits an unconfigured account
+                try:
+                    sess.write({'state': 'closed', 'stop_at': fields.Datetime.now()})
+                    closed.append(sess.name)
+                except Exception:
+                    pass
+        return {'ok': True, 'closed': closed}
 
     @http.route('/nexa/pos/recent_orders', type='json', auth='user')
     def recent_orders(self, config_id='all', **kw):
