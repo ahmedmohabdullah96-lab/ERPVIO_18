@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_nexa_modern_pos_url" model="ir.actions.act_url">
+        <field name="name">NEXA Modern POS Screen</field>
+        <field name="url">/nexa/pos</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem
+        id="menu_nexa_modern_pos"
+        name="Modern POS (FreshUI)"
+        parent="point_of_sale.menu_point_root"
+        action="action_nexa_modern_pos_url"
+        sequence="5"
+    />
+</odoo>

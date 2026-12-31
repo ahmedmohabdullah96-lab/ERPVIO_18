@@ -1,0 +1,10 @@
+﻿id,name,email,phone,city,country_id/code,customer_rank,supplier_rank
+cust_01,Ahmed Hassan | أحمد حسن,ahmed.hassan@demo.eg,+201001112233,Cairo,EG,1,0
+cust_02,Sara El-Sayed | سارة السيد,sara.sayed@demo.eg,+201002223344,Alexandria,EG,1,0
+cust_03,Omar Khaled | عمر خالد,omar.khaled@demo.eg,+201003334455,Giza,EG,1,0
+cust_04,Mona Abdelrahman | منى عبدالرحمن,mona.a@demo.eg,+201004445566,New Cairo,EG,1,0
+cust_05,Youssef Mahmoud | يوسف محمود,youssef.m@demo.eg,+201005556677,Maadi,EG,1,0
+supp_01,Nile Roasters Co. | شركة النيل للتحميص,orders@nileroasters.eg,+20225551100,Cairo,EG,0,1
+supp_02,Delta Tech Distribution | دلتا للتوزيع التقني,b2b@deltatech.eg,+20225552200,Cairo,EG,0,1
+supp_03,El-Nour Food Imports | النور للاستيراد الغذائي,sales@elnourfood.eg,+20345553300,Alexandria,EG,0,1
+supp_04,Cairo Apparel Factory | مصنع القاهرة للملابس,supply@cairoapparel.eg,+20225554400,10th of Ramadan,EG,0,1

@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXA POS — Multi-Store Retail Demo Dashboard</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #d97706;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #059669;
+      --radius: 16px;
+      --shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', 'Cairo', Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .topbar {
+      background: linear-gradient(135deg, #0f172a 0%, #0f766e 100%);
+      color: #fff;
+      padding: 20px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand img {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: #fff;
+      padding: 4px;
+      object-fit: contain;
+    }
+    .brand h1 { font-size: 22px; font-weight: 800; letter-spacing: 0.4px; }
+    .brand p { font-size: 13px; color: #ccfbf1; }
+    .badges { display: flex; gap: 10px; flex-wrap: wrap; }
+    .badge {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .badge.gold { background: rgba(217,119,6,0.25); border-color: #f59e0b; color: #fef3c7; }
+    .container { max-width: 1340px; margin: 28px auto; padding: 0 24px 60px; }
+
+    /* KPI Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .kpi {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi::before {
+      content: "";
+      position: absolute;
+      top: 0; right: 0; left: 0;
+      height: 4px;
+      background: var(--primary);
+    }
+    .kpi.gold::before { background: var(--accent); }
+    .kpi .label { font-size: 13px; color: var(--muted); font-weight: 600; }
+    .kpi .value { font-size: 28px; font-weight: 800; margin: 8px 0 4px; color: var(--text); }
+    .kpi .sub { font-size: 12px; color: var(--success); font-weight: 600; }
+
+    /* Filter Tabs */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .tab {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+      transition: all 0.2s;
+    }
+    .tab:hover { border-color: var(--primary); color: var(--primary); }
+    .tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 6px 14px rgba(15,118,110,0.28);
+    }
+
+    /* Main Grid */
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 1024px) { .layout { grid-template-columns: 1fr; } }
+
+    .section-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .section-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .section-title span { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+    /* Products Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 16px;
+    }
+    .product-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .product-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(15,23,42,0.1); }
+    .product-img {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+      background: #f8fafc;
+      display: block;
+    }
+    .product-placeholder {
+      width: 100%;
+      height: 155px;
+      background: linear-gradient(135deg, #e2e8f0, #f8fafc);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+    }
+    .product-body { padding: 12px; }
+    .product-store {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--primary);
+      background: #ccfbf1;
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+    .product-name { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+    .product-en { font-size: 11px; color: var(--muted); margin-bottom: 8px; }
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px dashed var(--border);
+      padding-top: 8px;
+    }
+    .price { font-size: 16px; font-weight: 800; color: var(--primary-dark); }
+    .margin { font-size: 11px; font-weight: 700; color: var(--success); background: #d1fae5; padding: 2px 7px; border-radius: 6px; }
+    .add-btn {
+      margin-top: 8px;
+      width: 100%;
+      border: none;
+      background: var(--text);
+      color: #fff;
+      padding: 7px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .add-btn:hover { background: var(--primary); }
+
+    /* Bar Chart */
+    .bar-row { margin-bottom: 12px; }
+    .bar-label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    .bar-track { background: #e2e8f0; border-radius: 999px; height: 12px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--primary), #14b8a6); }
+
+    /* Thermal Receipt Preview */
+    .receipt-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 20px;
+    }
+    .receipt {
+      background: #fffdf7;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+      padding: 16px;
+      font-family: 'Courier New', 'Cairo', monospace;
+      font-size: 12px;
+      color: #1e293b;
+    }
+    .receipt-head { text-align: center; border-bottom: 1px dashed #94a3b8; padding-bottom: 10px; margin-bottom: 10px; }
+    .receipt-head img { width: 40px; height: 40px; border-radius: 8px; margin-bottom: 4px; }
+    .receipt-line { display: flex; justify-content: space-between; margin: 5px 0; gap: 8px; }
+    .receipt-total { border-top: 2px dashed #0f766e; margin-top: 10px; padding-top: 8px; font-weight: 800; font-size: 14px; }
+    .receipt-foot { text-align: center; border-top: 1px dashed #94a3b8; margin-top: 10px; padding-top: 8px; font-size: 11px; color: #475569; }
+    .clear-btn {
+      margin-top: 12px;
+      width: 100%;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .clear-btn:hover { background: #fee2e2; border-color: #fca5a5; color: #991b1b; }
+
+    /* Troubleshooting list */
+    .trouble-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: #f8fafc;
+    }
+    .trouble-item summary {
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 13px;
+    }
+    .trouble-item p { margin-top: 8px; font-size: 12.5px; color: #334155; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="./assets/brand_logo.jpg" alt="NEXA POS Logo" />
+      <div>
+        <h1>NEXA POS — منظومة دمو متكاملة لنقاط البيع</h1>
+        <p>Odoo Multi-Store Retail Suite • Coffee & Bistro • Tech • Mini-Market • Fashion</p>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="badge">Database: POS</span>
+      <span class="badge gold">Currency: EGP (ج.م)</span>
+      <span class="badge">AR / EN Bilingual</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- KPIs -->
+    <section class="kpi-grid">
+      <div class="kpi">
+        <div class="label">إجمالي المنتجات الجاهزة (SKUs)</div>
+        <div class="value" id="kpiCount">24</div>
+        <div class="sub">✓ 4 أنشطة تجارية + باركود EAN-13</div>
+      </div>
+      <div class="kpi gold">
+        <div class="label">متوسط هامش الربح (Avg Margin)</div>
+        <div class="value" id="kpiMargin">46%</div>
+        <div class="sub">↑ أعلى هامش في الكافيه والملابس</div>
+      </div>
+      <div class="kpi">
+        <div class="label">مبيعات دمو متوقعة / يوم</div>
+        <div class="value">48,650 ج.م</div>
+        <div class="sub">Cash + Card + Instapay</div>
+      </div>
+      <div class="kpi gold">
+        <div class="label">العملاء والموردين</div>
+        <div class="value">9</div>
+        <div class="sub">5 عملاء + 4 موردين جاهزين للاستيراد</div>
+      </div>
+    </section>
+
+    <!-- Store Filter Tabs -->
+    <nav class="tabs" id="storeTabs">
+      <button class="tab active" data-store="all">🌐 كل المتاجر (24)</button>
+      <button class="tab" data-store="cafe">☕ كافيه ومطعم (6)</button>
+      <button class="tab" data-store="tech">🎧 إلكترونيات (6)</button>
+      <button class="tab" data-store="market">🛒 سوبرماركت (6)</button>
+      <button class="tab" data-store="fashion">👕 أزياء وملابس (6)</button>
+    </nav>
+
+    <div class="layout">
+      <div>
+        <!-- Products Catalog -->
+        <section class="section-card">
+          <div class="section-title">
+            كتالوج المنتجات وصور الاستوديو
+            <span id="showingText">عرض 24 منتجاً — اضغط لإضافته لمعاينة الفاتورة</span>
+          </div>
+          <div class="products-grid" id="productsGrid"></div>
+        </section>
+
+        <!-- Profitability Report -->
+        <section class="section-card">
+          <div class="section-title">
+            تقرير هوامش الربح حسب النشاط (Margin Benchmark)
+            <span>بيانات استرشادية للعرض على العملاء</span>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>☕ Coffee & Bistro / كافيه ومطعم</span><span>67% هامش</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:67%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>👕 Fashion Boutique / أزياء وملابس</span><span>49% هامش</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:49%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>🎧 Tech Store / إلكترونيات وإكسسوارات</span><span>34% هامش</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:34%; background:linear-gradient(90deg,#d97706,#f59e0b)"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>🛒 Mini-Market / سوبرماركت وبقالة</span><span>31% هامش</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:31%; background:linear-gradient(90deg,#0284c7,#38bdf8)"></div></div>
+          </div>
+        </section>
+
+        <!-- Troubleshooting Playbook -->
+        <section class="section-card">
+          <div class="section-title">
+            دليل حل مشكلات مشاريع الـ POS (Interactive)
+            <span>اضغط على أي مشكلة لعرض الحل</span>
+          </div>
+          <details class="trouble-item">
+            <summary>1. المنتجات لا تظهر داخل شاشة الكاشير</summary>
+            <p>تأكد من تفعيل <b>Available in POS</b> في تاب المبيعات بالمنتج، وربطه بفئة POS ضمن الفئات المفعّلة في إعدادات نقطة البيع (Restrict Categories)، ثم أعد فتح الجلسة.</p>
+          </details>
+          <details class="trouble-item">
+            <summary>2. المخزون لا يُخصم لحظياً مع كل فاتورة</summary>
+            <p>من <b>POS → Settings → Inventory</b> غيّر إعداد Picking Policy إلى <b>In real time</b> بدلاً من At session closing ليظهر الرصيد الفعلي فوراً.</p>
+          </details>
+          <details class="trouble-item">
+            <summary>3. الطابعة الحرارية تقطع العربي أو تطبع رموز غريبة</summary>
+            <p>فعّل الطباعة عبر المتصفح بخط <b>Cairo</b> على مقاس <b>80mm</b> أو استخدم Raster Printing عبر IoT Box لضمان طباعة RTL واضحة وسليمة.</p>
+          </details>
+          <details class="trouble-item">
+            <summary>4. بطء فتح الـ POS مع آلاف المنتجات</summary>
+            <p>فعّل خيار <b>Limited Loading</b> في إعدادات نقطة البيع، واضغط صور المنتجات لأقل من 100KB لتسريع تحميل المتصفح بشكل كبير.</p>
+          </details>
+          <details class="trouble-item">
+            <summary>5. خطأ عند استيراد CSV باللغة العربية</summary>
+            <p>احفظ الملف دائماً بترميز <b>UTF-8 with BOM</b> (جميع ملفات الاستيراد في مجلد <code>imports/</code> مجهزة بهذا الترميز بالفعل).</p>
+          </details>
+        </section>
+      </div>
+
+      <!-- Sticky Thermal Receipt Preview -->
+      <aside class="receipt-box">
+        <div class="section-title" style="margin-bottom:12px;">
+          معاينة الإيصال الحراري (80mm)
+          <span>Live Cart</span>
+        </div>
+        <div class="receipt">
+          <div class="receipt-head">
+            <img src="./assets/brand_logo.jpg" alt="logo" />
+            <div style="font-weight:800;font-size:15px;color:#0f766e;">NEXA RETAIL GROUP</div>
+            <div>مجموعة نيكسا للتجزئة</div>
+            <div>Cairo, Egypt • 19999</div>
+            <div>Tax ID: 100-200-300</div>
+          </div>
+          <div id="receiptItems">
+            <div style="text-align:center;color:#94a3b8;padding:12px 0;">اضغط "أضف للفاتورة" على أي منتج</div>
+          </div>
+          <div class="receipt-line receipt-total">
+            <span>Subtotal / الفرعي</span>
+            <span id="rSub">0.00 ج.م</span>
+          </div>
+          <div class="receipt-line">
+            <span>VAT 14% / الضريبة</span>
+            <span id="rTax">0.00 ج.م</span>
+          </div>
+          <div class="receipt-line" style="font-size:15px;font-weight:800;color:#0f766e;">
+            <span>TOTAL / الإجمالي</span>
+            <span id="rTotal">0.00 ج.م</span>
+          </div>
+          <div class="receipt-foot">
+            شكراً لتسوقكم معنا! • Thank you!<br />
+            الاستبدال خلال 14 يوماً بأصل الفاتورة<br />
+            @nexa.pos.eg
+          </div>
+        </div>
+        <button class="clear-btn" onclick="clearCart()">مسح الفاتورة / Clear</button>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    const products = [
+      { store:'cafe', label:'Coffee & Bistro', name:'سبانش لاتيه مثلج', en:'Iced Spanish Latte', price:95, cost:32, img:'./assets/cafe_latte.jpg' },
+      { store:'cafe', label:'Coffee & Bistro', name:'كرواسون زبدة', en:'Butter Croissant', price:55, cost:18, img:'./assets/cafe_croissant.jpg' },
+      { store:'cafe', label:'Coffee & Bistro', name:'كابتشينو كلاسيك', en:'Cappuccino Classic', price:75, cost:22, icon:'☕' },
+      { store:'cafe', label:'Coffee & Bistro', name:'ماتشا لاتيه', en:'Matcha Latte', price:110, cost:42, icon:'🍵' },
+      { store:'cafe', label:'Coffee & Bistro', name:'تشيز كيك سان سيباستيان', en:'San Sebastian Cheesecake', price:125, cost:45, icon:'🍰' },
+      { store:'cafe', label:'Coffee & Bistro', name:'قهوة تركي', en:'Turkish Coffee', price:45, cost:10, icon:'☕' },
+
+      { store:'tech', label:'Tech Store', name:'سماعات لاسلكية برو', en:'Wireless Headphones Pro', price:2850, cost:1950, img:'./assets/tech_headphones.jpg' },
+      { store:'tech', label:'Tech Store', name:'ساعة ذكية تيتانيوم', en:'Titanium Smartwatch X', price:4200, cost:3100, img:'./assets/tech_smartwatch.jpg' },
+      { store:'tech', label:'Tech Store', name:'شاحن سريع 65 وات', en:'GaN Fast Charger 65W', price:950, cost:580, icon:'🔌' },
+      { store:'tech', label:'Tech Store', name:'كابل تايب سي 2 متر', en:'USB-C Braided Cable 2m', price:290, cost:115, icon:'🔋' },
+      { store:'tech', label:'Tech Store', name:'باور بانك 20000 ملي أمبير', en:'Power Bank 20000mAh', price:1450, cost:960, icon:'⚡' },
+      { store:'tech', label:'Tech Store', name:'كيبورد ميكانيكال لاسلكي', en:'Mechanical Keyboard', price:2150, cost:1420, icon:'⌨️' },
+
+      { store:'market', label:'Mini-Market', name:'بن أرابيكا 500 جم', en:'Arabica Coffee Beans 500g', price:380, cost:265, img:'./assets/market_coffee_beans.jpg' },
+      { store:'market', label:'Mini-Market', name:'زيت زيتون بكر 500 مل', en:'Extra Virgin Olive Oil 500ml', price:420, cost:310, img:'./assets/market_olive_oil.jpg' },
+      { store:'market', label:'Mini-Market', name:'عسل نحل طبيعي 500 جم', en:'Organic Honey Jar 500g', price:295, cost:195, icon:'🍯' },
+      { store:'market', label:'Mini-Market', name:'كرتونة مياه معدنية', en:'Mineral Water Pack (6x1.5L)', price:55, cost:38, icon:'💧' },
+      { store:'market', label:'Mini-Market', name:'شوكولاتة داكنة 70%', en:'Dark Chocolate Bar 70%', price:85, cost:52, icon:'🍫' },
+      { store:'market', label:'Mini-Market', name:'أرز بسمتي هندي 1 كجم', en:'Basmati Rice 1kg', price:115, cost:82, icon:'🌾' },
+
+      { store:'fashion', label:'Fashion Boutique', name:'جاكيت أوفر شيرت كاميل', en:'Camel Cotton Overshirt', price:1450, cost:780, img:'./assets/fashion_jacket.jpg' },
+      { store:'fashion', label:'Fashion Boutique', name:'سنيكرز جلد أبيض وساند', en:'Minimal Leather Sneakers', price:1850, cost:1020, img:'./assets/fashion_sneakers.jpg' },
+      { store:'fashion', label:'Fashion Boutique', name:'قميص كتان صيفي', en:'Linen Summer Shirt', price:890, cost:440, icon:'👔' },
+      { store:'fashion', label:'Fashion Boutique', name:'بنطلون شينو كلاسيك', en:'Classic Slim Chinos', price:980, cost:510, icon:'👖' },
+      { store:'fashion', label:'Fashion Boutique', name:'شنطة كروس جلد طبيعي', en:'Leather Crossbody Bag', price:1650, cost:890, icon:'👜' },
+      { store:'fashion', label:'Fashion Boutique', name:'تيشيرت قطن مصري', en:'Cotton Essential T-Shirt', price:450, cost:195, icon:'👕' },
+    ];
+
+    let cart = [
+      { name:'سبانش لاتيه مثلج', price:95, qty:2 },
+      { name:'كرواسون زبدة', price:55, qty:1 },
+      { name:'سماعات لاسلكية برو', price:2850, qty:1 }
+    ];
+
+    function renderProducts(filter='all') {
+      const list = filter === 'all' ? products : products.filter(p => p.store === filter);
+      document.getElementById('showingText').textContent = `عرض ${list.length} منتجاً — اضغط لإضافته لمعاينة الفاتورة`;
+      document.getElementById('kpiCount').textContent = list.length;
+      const avgMargin = Math.round(list.reduce((s,p) => s + ((p.price - p.cost)/p.price)*100, 0) / list.length);
+      document.getElementById('kpiMargin').textContent = avgMargin + '%';
+
+      const grid = document.getElementById('productsGrid');
+      grid.innerHTML = list.map((p, i) => {
+        const m = Math.round(((p.price - p.cost)/p.price)*100);
+        const media = p.img
+          ? `<img class="product-img" src="${p.img}" alt="${p.en}" />`
+          : `<div class="product-placeholder">${p.icon}</div>`;
+        return `
+          <div class="product-card">
+            ${media}
+            <div class="product-body">
+              <div class="product-store">${p.label}</div>
+              <div class="product-name">${p.name}</div>
+              <div class="product-en">${p.en}</div>
+              <div class="price-row">
+                <div class="price">${p.price.toLocaleString()} ج.م</div>
+                <div class="margin">${m}% ربح</div>
+              </div>
+              <button class="add-btn" onclick="addToCart('${p.name}', ${p.price})">+ أضف للفاتورة</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addToCart(name, price) {
+      const existing = cart.find(i => i.name === name);
+      if (existing) existing.qty += 1;
+      else cart.push({ name, price, qty: 1 });
+      renderCart();
+    }
+    function clearCart() { cart = []; renderCart(); }
+    function renderCart() {
+      const el = document.getElementById('receiptItems');
+      if (!cart.length) {
+        el.innerHTML = '<div style="text-align:center;color:#94a3b8;padding:12px 0;">الفاتورة فارغة — اضغط على أي منتج</div>';
+      } else {
+        el.innerHTML = cart.map(i => `
+          <div class="receipt-line">
+            <span>${i.qty}x ${i.name}</span>
+            <span>${(i.price * i.qty).toLocaleString()} ج.م</span>
+          </div>
+        `).join('');
+      }
+      const sub = cart.reduce((s,i) => s + i.price*i.qty, 0);
+      const tax = sub * 0.14;
+      const tot = sub + tax;
+      document.getElementById('rSub').textContent = sub.toFixed(2) + ' ج.م';
+      document.getElementById('rTax').textContent = tax.toFixed(2) + ' ج.م';
+      document.getElementById('rTotal').textContent = tot.toFixed(2) + ' ج.م';
+    }
+
+    document.querySelectorAll('#storeTabs .tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#storeTabs .tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderProducts(btn.dataset.store);
+      });
+    });
+
+    renderProducts('all');
+    renderCart();
+  </script>
+</body>
+</html>

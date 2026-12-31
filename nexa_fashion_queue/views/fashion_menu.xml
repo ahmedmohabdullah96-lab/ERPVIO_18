@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_nexa_fashion_order_screen" model="ir.actions.act_url">
+        <field name="name">Fashion Order Entry (Barcode)</field>
+        <field name="url">/nexa/fashion/order</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="action_nexa_fashion_cashier_screen" model="ir.actions.act_url">
+        <field name="name">Fashion Cashier (Pay by #)</field>
+        <field name="url">/nexa/fashion/cashier</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem
+        id="menu_nexa_fashion_order_entry"
+        name="Fashion Order Screen (Barcode)"
+        parent="point_of_sale.menu_point_root"
+        action="action_nexa_fashion_order_screen"
+        sequence="16"
+    />
+
+    <menuitem
+        id="menu_nexa_fashion_cashier_pay"
+        name="Fashion Cashier (By Ticket #)"
+        parent="point_of_sale.menu_point_root"
+        action="action_nexa_fashion_cashier_screen"
+        sequence="17"
+    />
+</odoo>

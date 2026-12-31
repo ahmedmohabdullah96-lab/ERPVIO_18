@@ -1,0 +1,5 @@
+id,name,default_code,barcode,list_price,standard_price,available_in_pos,type,categ_id,pos_categ_ids,description_sale
+prod_rst_01,Wagyu Smash Burger | برجر واغيو سماش,RST-001,6225000005019,320.00,145.00,True,consu,All,Coffee & Bistro / كافيه ومطعم,Double Wagyu beef patty with aged cheddar and crispy fries.
+prod_rst_02,Wood-Fired Margherita Pizza | بيتزا مارجريتا,RST-002,6225000005026,260.00,98.00,True,consu,All,Coffee & Bistro / كافيه ومطعم,Artisan Neapolitan dough with mozzarella and fresh basil.
+prod_rst_03,Truffle Fettuccine Pasta | باستا فيتوتشيني ترافل,RST-003,6225000005033,290.00,112.00,True,consu,All,Coffee & Bistro / كافيه ومطعم,Creamy mushroom truffle sauce topped with shaved parmesan.
+prod_rst_04,Grilled Ribeye Steak | ستيك ريب آي مشوي,RST-004,6225000005040,580.00,295.00,True,consu,All,Coffee & Bistro / كافيه ومطعم,Prime grilled ribeye with herb butter and roasted veggies.

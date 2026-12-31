@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXA Retail Group — Tax Invoice | فاتورة ضريبية</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-light: #f0fdfa;
+      --accent: #d97706;
+      --dark: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --bg: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', 'Cairo', Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--dark);
+      padding: 24px 16px;
+      line-height: 1.5;
+    }
+    .toolbar {
+      max-width: 210mm;
+      margin: 0 auto 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .toolbar-note { font-size: 13px; color: #334155; font-weight: 600; }
+    .print-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(15,118,110,0.28);
+    }
+    .print-btn:hover { background: #115e59; }
+
+    /* A4 Sheet */
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      background: #fff;
+      padding: 14mm 14mm 12mm;
+      border-radius: 8px;
+      box-shadow: 0 18px 40px rgba(15,23,42,0.18);
+      border-top: 8px solid var(--primary);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Header */
+    .inv-header {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 16px;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--primary);
+      margin-bottom: 14px;
+    }
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand-block img {
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 5px;
+      background: #fff;
+    }
+    .brand-name { font-size: 22px; font-weight: 800; color: var(--primary); letter-spacing: 0.4px; }
+    .brand-sub { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+    .brand-meta { font-size: 11px; color: #64748b; margin-top: 2px; }
+
+    .inv-title-box {
+      text-align: left;
+      background: var(--primary-light);
+      border: 1px solid #99f6e4;
+      border-right: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 10px 14px;
+    }
+    .inv-title-ar { font-size: 20px; font-weight: 800; color: var(--primary); }
+    .inv-title-en { font-size: 11px; font-weight: 700; color: var(--accent); letter-spacing: 1px; text-transform: uppercase; }
+    .inv-num { font-size: 13px; font-weight: 800; color: var(--dark); margin-top: 4px; direction: ltr; }
+
+    /* Structured Info Grid */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .box-head {
+      background: #f1f5f9;
+      border-bottom: 1px solid var(--border);
+      padding: 6px 12px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+    }
+    .box-body {
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+    .kv {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 6px;
+      margin-bottom: 4px;
+      border-bottom: 1px dashed var(--border-light);
+      padding-bottom: 3px;
+    }
+    .kv:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .kv .k { color: var(--muted); font-weight: 600; }
+    .kv .v { color: var(--dark); font-weight: 700; }
+
+    /* Items Table — Organized & Gridded */
+    table.items {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 14px;
+      font-size: 12px;
+    }
+    table.items thead th {
+      background: var(--primary);
+      color: #fff;
+      padding: 8px 8px;
+      border: 1px solid #0d9488;
+      text-align: center;
+      font-weight: 700;
+      font-size: 11.5px;
+    }
+    table.items thead th small { display: block; font-size: 9.5px; font-weight: 500; opacity: 0.85; }
+    table.items tbody td {
+      border: 1px solid var(--border);
+      padding: 8px 8px;
+      text-align: center;
+      vertical-align: middle;
+    }
+    table.items tbody td.desc { text-align: right; }
+    table.items tbody tr:nth-child(even) { background: #f8fafc; }
+    .sku { font-size: 10px; color: #64748b; display: block; font-family: monospace; }
+    .en-sub { font-size: 10.5px; color: #64748b; display: block; }
+
+    /* Bottom Summary Grid */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 14px;
+      align-items: start;
+      margin-bottom: 16px;
+    }
+    .payment-qr {
+      display: grid;
+      grid-template-columns: 1fr 112px;
+      gap: 12px;
+      align-items: center;
+    }
+    .qr-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px;
+      text-align: center;
+      background: #fff;
+    }
+    .qr-box small { display: block; font-size: 9px; color: var(--muted); font-weight: 700; margin-top: 3px; }
+
+    table.totals {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    table.totals td {
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+    }
+    table.totals td.lbl { background: #f8fafc; font-weight: 700; color: var(--muted); }
+    table.totals td.val { text-align: left; font-weight: 800; direction: ltr; }
+    table.totals tr.grand td {
+      background: var(--primary);
+      color: #fff;
+      font-size: 14px;
+      border-color: var(--primary);
+    }
+
+    .words-bar {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-right: 4px solid var(--accent);
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #78350f;
+      margin-bottom: 14px;
+    }
+
+    /* Signatures */
+    .sign-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .sign-box {
+      border: 1px dashed #94a3b8;
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+      min-height: 76px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .sign-title { font-size: 11px; font-weight: 700; color: var(--primary); }
+    .sign-line { border-top: 1px solid var(--border); padding-top: 4px; font-size: 10px; color: #64748b; }
+
+    /* Footer */
+    .inv-footer {
+      border-top: 2px solid var(--primary);
+      padding-top: 8px;
+      text-align: center;
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+    .inv-footer b { color: var(--primary); }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar { display: none; }
+      .page { box-shadow: none; border-radius: 0; width: 100%; min-height: auto; padding: 10mm; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="toolbar-note">📄 قالب فاتورة ضريبية A4 منظم ومخطط — جاهز للطباعة أو الحفظ كـ PDF</div>
+    <button class="print-btn" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
+  </div>
+
+  <div class="page">
+    <div>
+      <!-- Header -->
+      <header class="inv-header">
+        <div class="brand-block">
+          <img src="./assets/brand_logo.jpg" alt="NEXA Retail Group Logo" />
+          <div>
+            <div class="brand-name">NEXA Retail Group</div>
+            <div class="brand-sub">مجموعة نيكسا للتجزئة ونقاط البيع</div>
+            <div class="brand-meta">القاهرة، مصر • الخط الساخن: 19999 • info@nexa-pos.eg</div>
+            <div class="brand-meta">س.ت: 458921 • البطاقة الضريبية: 100-200-300</div>
+          </div>
+        </div>
+        <div class="inv-title-box">
+          <div class="inv-title-ar">فاتورة ضريبية</div>
+          <div class="inv-title-en">Tax Invoice</div>
+          <div class="inv-num">INV / 2026 / 00042</div>
+        </div>
+      </header>
+
+      <!-- Info Grid -->
+      <section class="info-grid">
+        <div class="box">
+          <div class="box-head">
+            <span>بيانات العميل</span>
+            <span>BILL TO</span>
+          </div>
+          <div class="box-body">
+            <div class="kv"><span class="k">الاسم / Name</span><span class="v">Ahmed Hassan | أحمد حسن</span></div>
+            <div class="kv"><span class="k">الهاتف / Phone</span><span class="v" dir="ltr">+20 100 111 2233</span></div>
+            <div class="kv"><span class="k">البريد / Email</span><span class="v" dir="ltr">ahmed.hassan@demo.eg</span></div>
+            <div class="kv"><span class="k">العنوان / City</span><span class="v">Cairo, Egypt — القاهرة، مصر</span></div>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="box-head">
+            <span>تفاصيل الفاتورة</span>
+            <span>INVOICE INFO</span>
+          </div>
+          <div class="box-body">
+            <div class="kv"><span class="k">تاريخ الإصدار</span><span class="v" dir="ltr">2026-12-27</span></div>
+            <div class="kv"><span class="k">تاريخ الاستحقاق</span><span class="v" dir="ltr">2026-12-27</span></div>
+            <div class="kv"><span class="k">الفرع / POS</span><span class="v">NEXA Retail HQ — Cairo</span></div>
+            <div class="kv"><span class="k">طريقة الدفع</span><span class="v">بطاقة بنكية / Cash & Card</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Items Table -->
+      <table class="items">
+        <thead>
+          <tr>
+            <th style="width:42px">#<small>م</small></th>
+            <th style="text-align:right">الصنف والوصف<small>Item & Description</small></th>
+            <th style="width:70px">الكمية<small>Qty</small></th>
+            <th style="width:98px">سعر الوحدة<small>Unit Price</small></th>
+            <th style="width:72px">الخصم<small>Disc %</small></th>
+            <th style="width:92px">الضريبة<small>VAT 14%</small></th>
+            <th style="width:108px">الإجمالي<small>Total (EGP)</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td class="desc">
+              <strong>سماعات لاسلكية برو</strong>
+              <span class="en-sub">Wireless Headphones Pro</span>
+              <span class="sku">SKU: TCH-001 | Barcode: 6222000002018</span>
+            </td>
+            <td>1</td>
+            <td dir="ltr">2,850.00</td>
+            <td>0%</td>
+            <td dir="ltr">399.00</td>
+            <td dir="ltr"><strong>3,249.00</strong></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td class="desc">
+              <strong>جاكيت أوفر شيرت كاميل</strong>
+              <span class="en-sub">Camel Cotton Overshirt</span>
+              <span class="sku">SKU: FSH-001 | Barcode: 6224000004012</span>
+            </td>
+            <td>1</td>
+            <td dir="ltr">1,450.00</td>
+            <td>5%</td>
+            <td dir="ltr">192.85</td>
+            <td dir="ltr"><strong>1,570.35</strong></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td class="desc">
+              <strong>سبانش لاتيه مثلج</strong>
+              <span class="en-sub">Iced Spanish Latte</span>
+              <span class="sku">SKU: CAF-001 | Barcode: 6221000001011</span>
+            </td>
+            <td>2</td>
+            <td dir="ltr">95.00</td>
+            <td>0%</td>
+            <td dir="ltr">26.60</td>
+            <td dir="ltr"><strong>216.60</strong></td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td class="desc">
+              <strong>بن أرابيكا 500 جم</strong>
+              <span class="en-sub">Arabica Coffee Beans 500g</span>
+              <span class="sku">SKU: MKT-001 | Barcode: 6223000003015</span>
+            </td>
+            <td>1</td>
+            <td dir="ltr">380.00</td>
+            <td>0%</td>
+            <td dir="ltr">53.20</td>
+            <td dir="ltr"><strong>433.20</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Summary & QR -->
+      <section class="summary-grid">
+        <div class="box">
+          <div class="box-head">
+            <span>بيانات السداد والتحقق</span>
+            <span>PAYMENT & VERIFICATION</span>
+          </div>
+          <div class="box-body payment-qr">
+            <div>
+              <div class="kv"><span class="k">الحساب البنكي</span><span class="v">CIB — 1000 4589 2100</span></div>
+              <div class="kv"><span class="k">إنستاباي</span><span class="v" dir="ltr">nexa.pos@instapay</span></div>
+              <div class="kv"><span class="k">فودافون كاش</span><span class="v" dir="ltr">0100-199-9900</span></div>
+              <div class="kv"><span class="k">العملة</span><span class="v">جنيه مصري (EGP)</span></div>
+            </div>
+            <div class="qr-box">
+              <!-- Stylized E-Invoice Verification QR SVG -->
+              <svg viewBox="0 0 100 100" width="90" height="90" xmlns="http://www.w3.org/2000/svg" aria-label="QR Code">
+                <rect width="100" height="100" fill="#fff"/>
+                <rect x="4" y="4" width="28" height="28" fill="none" stroke="#0f766e" stroke-width="5"/>
+                <rect x="12" y="12" width="12" height="12" fill="#0f766e"/>
+                <rect x="68" y="4" width="28" height="28" fill="none" stroke="#0f766e" stroke-width="5"/>
+                <rect x="76" y="12" width="12" height="12" fill="#0f766e"/>
+                <rect x="4" y="68" width="28" height="28" fill="none" stroke="#0f766e" stroke-width="5"/>
+                <rect x="12" y="76" width="12" height="12" fill="#0f766e"/>
+                <rect x="40" y="6" width="6" height="6" fill="#0f172a"/><rect x="52" y="6" width="6" height="6" fill="#0f172a"/>
+                <rect x="40" y="18" width="6" height="6" fill="#0f172a"/><rect x="46" y="24" width="6" height="6" fill="#0f172a"/>
+                <rect x="40" y="40" width="8" height="8" fill="#d97706"/><rect x="52" y="40" width="6" height="6" fill="#0f172a"/>
+                <rect x="6" y="40" width="6" height="6" fill="#0f172a"/><rect x="18" y="46" width="6" height="6" fill="#0f172a"/>
+                <rect x="28" y="40" width="6" height="6" fill="#0f172a"/><rect x="66" y="40" width="8" height="8" fill="#0f172a"/>
+                <rect x="80" y="46" width="12" height="6" fill="#0f172a"/><rect x="40" y="56" width="6" height="6" fill="#0f172a"/>
+                <rect x="52" y="58" width="8" height="8" fill="#0f172a"/><rect x="68" y="56" width="6" height="6" fill="#0f172a"/>
+                <rect x="40" y="72" width="10" height="6" fill="#0f172a"/><rect x="56" y="74" width="6" height="10" fill="#0f172a"/>
+                <rect x="68" y="72" width="8" height="8" fill="#0f172a"/><rect x="82" y="78" width="12" height="12" fill="#0f766e"/>
+                <rect x="44" y="86" width="8" height="8" fill="#0f172a"/>
+              </svg>
+              <small>DEMO QR</small>
+            </div>
+          </div>
+        </div>
+
+        <table class="totals">
+          <tr>
+            <td class="lbl">المجموع الفرعي / Subtotal</td>
+            <td class="val">4,870.00 EGP</td>
+          </tr>
+          <tr>
+            <td class="lbl">الخصم / Discount</td>
+            <td class="val">-72.50 EGP</td>
+          </tr>
+          <tr>
+            <td class="lbl">الصافي الخاضع للضريبة</td>
+            <td class="val">4,797.50 EGP</td>
+          </tr>
+          <tr>
+            <td class="lbl">ضريبة القيمة المضافة (14%)</td>
+            <td class="val">671.65 EGP</td>
+          </tr>
+          <tr class="grand">
+            <td class="lbl" style="background:var(--primary);color:#fff;">الإجمالي المستحق / Total</td>
+            <td class="val">5,469.15 EGP</td>
+          </tr>
+        </table>
+      </section>
+
+      <!-- Amount in words -->
+      <div class="words-bar">
+        المبلغ كتابةً: خمسة آلاف وأربعمائة وتسعة وستون جنيهاً مصرياً وخمسة عشر قرشاً لا غير.
+      </div>
+
+      <!-- Signatures -->
+      <section class="sign-grid">
+        <div class="sign-box">
+          <div class="sign-title">إعداد / الكاشير</div>
+          <div class="sign-line">Prepared By — التوقيع</div>
+        </div>
+        <div class="sign-box">
+          <div class="sign-title">استلام العميل</div>
+          <div class="sign-line">Received By — التوقيع</div>
+        </div>
+        <div class="sign-box">
+          <div class="sign-title">اعتماد الإدارة / الختم</div>
+          <div class="sign-line">Authorized Stamp — الختم</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="inv-footer">
+      <b>NEXA Retail Group</b> — مجموعة نيكسا للتجزئة ونقاط البيع • القاهرة، مصر • الخط الساخن: 19999 • @nexa.pos.eg<br />
+      الاستبدال والاسترجاع خلال 14 يوماً بأصل الفاتورة وحالة المنتج الأصلية • Exchange & return within 14 days with original receipt.
+    </footer>
+  </div>
+</body>
+</html>

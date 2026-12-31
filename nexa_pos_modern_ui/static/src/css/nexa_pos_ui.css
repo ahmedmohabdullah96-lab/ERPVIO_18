@@ -1,0 +1,519 @@
+/* ==========================================================================
+   NEXA POS — 4 Switchable Live Cashier Themes (Odoo 18)
+   1. dark       — Premium Dark Mode (Charcoal + Gold + Emerald)
+   2. rtl        — Arabic RTL Fast Service
+   3. restaurant — Restaurant & Floor Plan Mode
+   4. ios        — Minimalist Modern UI (iOS Style)
+   ========================================================================== */
+
+/* ---- Floating Theme Switcher Bar (hidden by user request) ---- */
+.nexa-theme-switcher {
+    display: none !important;
+}
+
+.nexa-theme-pill {
+    border: none !important;
+    background: transparent !important;
+    color: #cbd5e1 !important;
+    font-family: "Cairo", "Segoe UI", Tahoma, sans-serif !important;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+    padding: 5px 12px !important;
+    border-radius: 999px !important;
+    cursor: pointer !important;
+    white-space: nowrap !important;
+    transition: all 0.16s ease !important;
+}
+
+.nexa-theme-pill:hover {
+    background: rgba(255, 255, 255, 0.14) !important;
+    color: #ffffff !important;
+}
+
+.nexa-theme-pill.active {
+    background: #0f766e !important;
+    color: #ffffff !important;
+    box-shadow: 0 3px 10px rgba(15, 118, 110, 0.45) !important;
+}
+
+/* Shared Base Typography */
+.pos {
+    font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif !important;
+}
+
+/* ==========================================================================
+   THEME 1: PREMIUM DARK MODE (Charcoal #14181c + Gold #d4a259 + Emerald #0f766e)
+   ========================================================================== */
+html[data-nexa-theme="dark"] .pos,
+html[data-nexa-theme="dark"] .pos .product-screen,
+html[data-nexa-theme="dark"] .pos .rightpane,
+html[data-nexa-theme="dark"] .pos .products-widget {
+    background: #14181c !important;
+    color: #f8fafc !important;
+}
+
+html[data-nexa-theme="dark"] .pos .pos-topheader {
+    background: #101418 !important;
+    border-bottom: 2px solid #d4a259 !important;
+    color: #f8fafc !important;
+}
+
+html[data-nexa-theme="dark"] .pos .pos-topheader .btn,
+html[data-nexa-theme="dark"] .pos .pos-topheader button,
+html[data-nexa-theme="dark"] .pos .pos-topheader .username {
+    color: #f1f5f9 !important;
+}
+
+html[data-nexa-theme="dark"] .pos .pos-topheader .btn-light,
+html[data-nexa-theme="dark"] .pos .pos-topheader .btn-secondary {
+    background: #1f262e !important;
+    border: 1px solid #334155 !important;
+    color: #f8fafc !important;
+    border-radius: 10px !important;
+}
+
+html[data-nexa-theme="dark"] .pos .pos-search-bar input,
+html[data-nexa-theme="dark"] .pos .search-bar-container input {
+    background: #1d232a !important;
+    border: 1px solid #334155 !important;
+    color: #f8fafc !important;
+    border-radius: 999px !important;
+}
+
+html[data-nexa-theme="dark"] .pos .category-button,
+html[data-nexa-theme="dark"] .pos .product-screen .categories button {
+    background: #1d232a !important;
+    border: 1px solid #334155 !important;
+    color: #e2e8f0 !important;
+    border-radius: 12px !important;
+    font-weight: 700 !important;
+}
+
+html[data-nexa-theme="dark"] .pos .category-button.selected,
+html[data-nexa-theme="dark"] .pos .product-screen .categories button.active {
+    background: rgba(212, 162, 89, 0.16) !important;
+    border: 1.5px solid #d4a259 !important;
+    color: #fbbf24 !important;
+}
+
+html[data-nexa-theme="dark"] .pos .product {
+    background: #1d232a !important;
+    border: 1.5px solid #2b3440 !important;
+    border-radius: 14px !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35) !important;
+    overflow: hidden !important;
+    transition: all 0.15s ease !important;
+}
+
+html[data-nexa-theme="dark"] .pos .product:hover {
+    border-color: #d4a259 !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 12px 26px rgba(212, 162, 89, 0.18) !important;
+}
+
+html[data-nexa-theme="dark"] .pos .product .product-name {
+    color: #f8fafc !important;
+    font-weight: 700 !important;
+}
+
+html[data-nexa-theme="dark"] .pos .product .price-tag {
+    background: #0f766e !important;
+    color: #ecfdf5 !important;
+    border-radius: 999px !important;
+    font-weight: 800 !important;
+}
+
+html[data-nexa-theme="dark"] .pos .leftpane {
+    background: #181e24 !important;
+    border-right: 1px solid #2b3440 !important;
+    color: #f8fafc !important;
+}
+
+html[data-nexa-theme="dark"] .pos .orderline {
+    background: #1f262e !important;
+    border: 1px solid #2d3744 !important;
+    border-radius: 10px !important;
+    margin: 4px 6px !important;
+    color: #f8fafc !important;
+}
+
+html[data-nexa-theme="dark"] .pos .orderline.selected {
+    background: rgba(15, 118, 110, 0.24) !important;
+    border: 1.5px solid #d4a259 !important;
+}
+
+html[data-nexa-theme="dark"] .pos .orderline .product-name {
+    color: #f8fafc !important;
+}
+
+html[data-nexa-theme="dark"] .pos .orderline .price,
+html[data-nexa-theme="dark"] .pos .order-summary .total,
+html[data-nexa-theme="dark"] .pos .order-summary .fs-3 {
+    color: #5eead4 !important;
+    font-weight: 900 !important;
+}
+
+html[data-nexa-theme="dark"] .pos .order-summary {
+    background: #14181c !important;
+    border-top: 1.5px solid #d4a259 !important;
+    color: #cbd5e1 !important;
+}
+
+html[data-nexa-theme="dark"] .pos .numpad button,
+html[data-nexa-theme="dark"] .pos .pads .control-buttons button {
+    background: #232b34 !important;
+    border: 1px solid #334155 !important;
+    color: #f8fafc !important;
+    border-radius: 10px !important;
+    font-weight: 800 !important;
+}
+
+html[data-nexa-theme="dark"] .pos .numpad button.active,
+html[data-nexa-theme="dark"] .pos .numpad button.selected-mode {
+    background: #0f766e !important;
+    border-color: #2dd4bf !important;
+    color: #ffffff !important;
+}
+
+html[data-nexa-theme="dark"] .pos .pay-order-button,
+html[data-nexa-theme="dark"] .pos .actionpad .pay {
+    background: linear-gradient(135deg, #0f766e 0%, #10b981 100%) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 12px !important;
+    font-weight: 900 !important;
+    box-shadow: 0 6px 18px rgba(16, 185, 129, 0.28) !important;
+}
+
+/* ==========================================================================
+   THEME 2: ARABIC RTL FAST SERVICE (Soft Sage #f3f6f5 + Emerald #0f766e)
+   ========================================================================== */
+html[data-nexa-theme="rtl"] .pos .product-screen {
+    direction: rtl !important;
+    background: #f3f6f5 !important;
+}
+
+html[data-nexa-theme="rtl"] .pos .pos-topheader {
+    background: #ffffff !important;
+    border-bottom: 2px solid #0f766e !important;
+    color: #0f172a !important;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06) !important;
+}
+
+html[data-nexa-theme="rtl"] .pos .leftpane {
+    background: #ffffff !important;
+    border-left: 1px solid #dbe4e2 !important;
+    border-right: none !important;
+    box-shadow: -4px 0 18px rgba(15, 23, 42, 0.05) !important;
+}
+
+html[data-nexa-theme="rtl"] .pos .category-button,
+html[data-nexa-theme="rtl"] .pos .product-screen .categories button {
+    border-radius: 999px !important;
+    background: #ffffff !important;
+    border: 1.5px solid #cbd5e1 !important;
+    color: #0f172a !important;
+    font-weight: 700 !important;
+}
+
+html[data-nexa-theme="rtl"] .pos .category-button.selected,
+html[data-nexa-theme="rtl"] .pos .product-screen .categories button.active {
+    background: #0f766e !important;
+    border-color: #0f766e !important;
+    color: #ffffff !important;
+}
+
+html[data-nexa-theme="rtl"] .pos .product {
+    border-radius: 16px !important;
+    border: 1px solid #e2e8f0 !important;
+    background: #ffffff !important;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06) !important;
+}
+
+html[data-nexa-theme="rtl"] .pos .orderline.selected {
+    background: #f0fdfa !important;
+    border: 1.5px solid #0f766e !important;
+    border-radius: 10px !important;
+}
+
+html[data-nexa-theme="rtl"] .pos .pay-order-button,
+html[data-nexa-theme="rtl"] .pos .actionpad .pay {
+    background: #0f766e !important;
+    color: #ffffff !important;
+    border-radius: 12px !important;
+    font-weight: 900 !important;
+}
+
+/* ==========================================================================
+   THEME 3: RESTAURANT & FLOOR PLAN MODE (Luxury Hospitality Redesign)
+   ========================================================================== */
+html[data-nexa-theme="restaurant"] .pos {
+    background: #eef4f1 !important;
+}
+
+html[data-nexa-theme="restaurant"] .pos .pos-topheader {
+    background: linear-gradient(90deg, #052e27 0%, #0f766e 100%) !important;
+    border-bottom: 3px solid #d97706 !important;
+    box-shadow: 0 6px 20px rgba(5, 46, 39, 0.28) !important;
+    color: #ffffff !important;
+}
+
+/* Fix Plan button (remove Odoo default purple) */
+html[data-nexa-theme="restaurant"] .pos .pos-topheader .btn-primary,
+html[data-nexa-theme="restaurant"] .pos .pos-topheader button.selected,
+html[data-nexa-theme="restaurant"] .pos .pos-topheader .plan-button {
+    background: linear-gradient(135deg, #d97706 0%, #b45309 100%) !important;
+    border: 1px solid #fbbf24 !important;
+    color: #ffffff !important;
+    border-radius: 10px !important;
+    font-weight: 800 !important;
+    box-shadow: 0 3px 10px rgba(217, 119, 6, 0.4) !important;
+}
+
+/* Fix topbar right buttons (Ahmed + menu + barcode) so nothing is white-on-white */
+html[data-nexa-theme="restaurant"] .pos .pos-topheader .btn-light,
+html[data-nexa-theme="restaurant"] .pos .pos-topheader .btn-secondary,
+html[data-nexa-theme="restaurant"] .pos .pos-topheader .pos-rightheader .btn,
+html[data-nexa-theme="restaurant"] .pos .pos-topheader .pos-rightheader button,
+html[data-nexa-theme="restaurant"] .pos .pos-topheader .pos-rightheader .username,
+html[data-nexa-theme="restaurant"] .pos .pos-topheader .pos-rightheader .oe_status {
+    background: rgba(255, 255, 255, 0.16) !important;
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+    color: #ffffff !important;
+    border-radius: 10px !important;
+}
+
+html[data-nexa-theme="restaurant"] .pos .pos-topheader .pos-rightheader .btn i,
+html[data-nexa-theme="restaurant"] .pos .pos-topheader .pos-rightheader button i,
+html[data-nexa-theme="restaurant"] .pos .pos-topheader .pos-rightheader span,
+html[data-nexa-theme="restaurant"] .pos .pos-topheader .btn,
+html[data-nexa-theme="restaurant"] .pos .pos-topheader button {
+    color: #ffffff !important;
+}
+
+html[data-nexa-theme="restaurant"] .pos .pos-topheader .btn-light:hover,
+html[data-nexa-theme="restaurant"] .pos .pos-topheader .pos-rightheader .btn:hover {
+    background: rgba(255, 255, 255, 0.28) !important;
+}
+
+/* Fix Table Selector icon contrast */
+html[data-nexa-theme="restaurant"] .pos .pos-topheader .table-free-order-label,
+html[data-nexa-theme="restaurant"] .pos .pos-topheader .table-free-order-label i,
+html[data-nexa-theme="restaurant"] .pos .pos-topheader .table-free-order-label span {
+    color: #ffffff !important;
+}
+
+/* Full-bleed floor background — eliminates ugly empty right strip */
+html[data-nexa-theme="restaurant"] .pos .floor-map,
+html[data-nexa-theme="restaurant"] .pos .floor-map-wrapper,
+html[data-nexa-theme="restaurant"] .pos .floor-screen .floor-map {
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    width: 100% !important;
+    border-radius: 18px !important;
+    box-shadow: inset 0 0 0 1px rgba(15, 118, 110, 0.18), 0 14px 36px rgba(15, 23, 42, 0.14) !important;
+}
+
+/* Also ensure background covers full width inside all themes */
+.pos .floor-map {
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+}
+
+/* Sleek Floor Selector Bar */
+html[data-nexa-theme="restaurant"] .pos .floor-selector {
+    background: rgba(255, 255, 255, 0.94) !important;
+    backdrop-filter: blur(10px) !important;
+    padding: 8px 14px !important;
+    border-bottom: 1px solid #d1e3dc !important;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06) !important;
+    gap: 8px !important;
+    justify-content: center !important;
+}
+
+html[data-nexa-theme="restaurant"] .pos .floor-selector button {
+    border-radius: 999px !important;
+    border: 1.5px solid #cbd5e1 !important;
+    font-weight: 800 !important;
+    font-size: 13px !important;
+    padding: 6px 18px !important;
+    background: #ffffff !important;
+    color: #064e3b !important;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05) !important;
+    transition: all 0.16s ease !important;
+}
+
+html[data-nexa-theme="restaurant"] .pos .floor-selector button:hover {
+    border-color: #0f766e !important;
+    transform: translateY(-1px) !important;
+}
+
+html[data-nexa-theme="restaurant"] .pos .floor-selector button.active,
+html[data-nexa-theme="restaurant"] .pos .floor-selector button.btn-primary {
+    background: linear-gradient(135deg, #0f766e 0%, #065f46 100%) !important;
+    border-color: #0f766e !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 16px rgba(15, 118, 110, 0.35) !important;
+}
+
+/* Creative Luxury Dining Tables with subtle chair-ring depth */
+html[data-nexa-theme="restaurant"] .pos .table {
+    background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%) !important;
+    border: 3px solid #d97706 !important;
+    border-radius: 18px !important;
+    color: #064e3b !important;
+    font-weight: 900 !important;
+    font-size: 17px !important;
+    box-shadow:
+        0 -8px 0 -4px #94a3b8,
+        0 8px 0 -4px #94a3b8,
+        -8px 0 0 -4px #cbd5e1,
+        8px 0 0 -4px #cbd5e1,
+        0 14px 28px rgba(15, 23, 42, 0.22) !important;
+    transition: transform 0.18s ease, box-shadow 0.18s ease !important;
+    cursor: pointer !important;
+}
+
+/* Preserve true circular shape for round tables (103, 104, 7, 8) */
+html[data-nexa-theme="restaurant"] .pos .table.rounded-circle,
+html[data-nexa-theme="restaurant"] .pos .table[style*="border-radius: 100%"],
+html[data-nexa-theme="restaurant"] .pos .table[style*="border-radius: 1000px"],
+html[data-nexa-theme="restaurant"] .pos .table[style*="border-radius: 50%"] {
+    border-radius: 50% !important;
+}
+
+html[data-nexa-theme="restaurant"] .pos .table:hover {
+    transform: translateY(-4px) scale(1.05) !important;
+    box-shadow:
+        0 -9px 0 -4px #0f766e,
+        0 9px 0 -4px #0f766e,
+        -9px 0 0 -4px #14b8a6,
+        9px 0 0 -4px #14b8a6,
+        0 18px 34px rgba(15, 118, 110, 0.32) !important;
+}
+
+html[data-nexa-theme="restaurant"] .pos .table.selected,
+html[data-nexa-theme="restaurant"] .pos .table:has(.order-count) {
+    background: linear-gradient(145deg, #059669 0%, #0f766e 100%) !important;
+    border: 3px solid #fbbf24 !important;
+    color: #ffffff !important;
+}
+
+/* Override bright flat inline green table background with luxury gradient */
+html[data-nexa-theme="restaurant"] .pos .table[style*="background-color"] {
+    background-image: linear-gradient(145deg, rgba(255,255,255,0.22) 0%, rgba(15,23,42,0.12) 100%) !important;
+}
+
+html[data-nexa-theme="restaurant"] .pos .table .label {
+    font-size: 18px !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.5px !important;
+}
+
+html[data-nexa-theme="restaurant"] .pos .table .order-count {
+    background: #d97706 !important;
+    color: #ffffff !important;
+    border: 2px solid #ffffff !important;
+    font-weight: 900 !important;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25) !important;
+}
+
+html[data-nexa-theme="restaurant"] .pos .product {
+    border-radius: 16px !important;
+    border: 1.5px solid #d1fae5 !important;
+    background: #ffffff !important;
+    box-shadow: 0 6px 16px rgba(6, 95, 70, 0.09) !important;
+}
+
+html[data-nexa-theme="restaurant"] .pos .pay-order-button,
+html[data-nexa-theme="restaurant"] .pos .actionpad .pay {
+    background: linear-gradient(135deg, #059669 0%, #0f766e 100%) !important;
+    color: #ffffff !important;
+    border-radius: 12px !important;
+    font-weight: 900 !important;
+}
+
+/* ==========================================================================
+   THEME 4: MINIMALIST MODERN UI — iOS STYLE (#f5f5f7 + Soft Pure White Cards)
+   ========================================================================== */
+html[data-nexa-theme="ios"] .pos,
+html[data-nexa-theme="ios"] .pos .product-screen,
+html[data-nexa-theme="ios"] .pos .rightpane {
+    background: #f5f5f7 !important;
+    color: #1d1d1f !important;
+}
+
+html[data-nexa-theme="ios"] .pos .pos-topheader {
+    background: rgba(255, 255, 255, 0.92) !important;
+    backdrop-filter: blur(16px) !important;
+    border-bottom: 1px solid #e5e5ea !important;
+    color: #1d1d1f !important;
+    box-shadow: none !important;
+}
+
+html[data-nexa-theme="ios"] .pos .pos-search-bar input,
+html[data-nexa-theme="ios"] .pos .search-bar-container input {
+    background: #e9e9ee !important;
+    border: none !important;
+    border-radius: 12px !important;
+}
+
+html[data-nexa-theme="ios"] .pos .category-button,
+html[data-nexa-theme="ios"] .pos .product-screen .categories button {
+    background: #ffffff !important;
+    border: none !important;
+    border-radius: 999px !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06) !important;
+    font-weight: 700 !important;
+    color: #1d1d1f !important;
+}
+
+html[data-nexa-theme="ios"] .pos .category-button.selected,
+html[data-nexa-theme="ios"] .pos .product-screen .categories button.active {
+    background: #0f766e !important;
+    color: #ffffff !important;
+}
+
+html[data-nexa-theme="ios"] .pos .product {
+    background: #ffffff !important;
+    border: none !important;
+    border-radius: 18px !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06) !important;
+    overflow: hidden !important;
+}
+
+html[data-nexa-theme="ios"] .pos .leftpane {
+    background: #ffffff !important;
+    border-right: 1px solid #e5e5ea !important;
+    box-shadow: none !important;
+}
+
+html[data-nexa-theme="ios"] .pos .orderline.selected {
+    background: #f0fdfa !important;
+    border-radius: 12px !important;
+}
+
+html[data-nexa-theme="ios"] .pos .numpad button {
+    background: #f5f5f7 !important;
+    border: none !important;
+    border-radius: 12px !important;
+    font-weight: 700 !important;
+    color: #1d1d1f !important;
+}
+
+html[data-nexa-theme="ios"] .pos .pay-order-button,
+html[data-nexa-theme="ios"] .pos .actionpad .pay {
+    background: #0f766e !important;
+    color: #ffffff !important;
+    border-radius: 14px !important;
+    font-weight: 800 !important;
+}
+
+/* Hide theme switcher on print */
+@media print {
+    .nexa-theme-switcher {
+        display: none !important;
+    }
+}

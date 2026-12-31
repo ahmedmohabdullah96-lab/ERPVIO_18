@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_nexa_kitchen_display_url" model="ir.actions.act_url">
+        <field name="name">Kitchen Display Screen</field>
+        <field name="url">/nexa/kitchen</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem
+        id="menu_nexa_kitchen_display"
+        name="Kitchen Display (KDS)"
+        parent="point_of_sale.menu_point_root"
+        action="action_nexa_kitchen_display_url"
+        sequence="15"
+    />
+</odoo>

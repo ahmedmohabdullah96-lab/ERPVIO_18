@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_nexa_fashion_order" model="ir.sequence">
+        <field name="name">NEXA Fashion Ticket Number</field>
+        <field name="code">nexa.fashion.order</field>
+        <field name="prefix"></field>
+        <field name="padding">4</field>
+        <field name="number_next">1001</field>
+        <field name="number_increment">1</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

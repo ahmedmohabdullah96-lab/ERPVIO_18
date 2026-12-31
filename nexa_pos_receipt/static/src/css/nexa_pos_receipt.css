@@ -1,0 +1,231 @@
+/* ==========================================================================
+   NEXA Retail Group — Modern Structured 80mm POS Receipt Design (Odoo 18)
+   Colors: Emerald #0f766e | Gold #d97706 | Slate #0f172a
+   ========================================================================== */
+
+.pos-receipt {
+    font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-top: 6px solid #0f766e !important;
+    border-bottom: 4px solid #d97706 !important;
+    border-left: 1px solid #e2e8f0 !important;
+    border-right: 1px solid #e2e8f0 !important;
+    border-radius: 10px !important;
+    padding: 16px 14px 14px !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+    line-height: 1.45 !important;
+}
+
+/* Logo — compact & crisp */
+.pos-receipt .pos-receipt-logo {
+    max-width: 110px !important;
+    max-height: 76px !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 2px auto 8px !important;
+    padding: 4px !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 10px !important;
+    background: #ffffff !important;
+    display: block !important;
+}
+
+/* Contact / Header block */
+.pos-receipt .pos-receipt-contact {
+    width: 100% !important;
+    text-align: center !important;
+    background: #f0fdfa !important;
+    border: 1px solid #99f6e4 !important;
+    border-radius: 8px !important;
+    padding: 8px 10px !important;
+    margin-bottom: 6px !important;
+    font-size: 12px !important;
+    color: #334155 !important;
+}
+
+.pos-receipt .pos-receipt-contact > div:first-child {
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    color: #0f766e !important;
+    letter-spacing: 0.3px !important;
+    margin-bottom: 2px !important;
+}
+
+/* Hide raw dashed text separators for a cleaner structured layout */
+.pos-receipt .cashier > div:first-child,
+.pos-receipt .pos-receipt-taxes > div.text-center,
+.pos-receipt > div.text-center:not(.pos-receipt-center-align) {
+    display: none !important;
+}
+
+/* Cashier badge */
+.pos-receipt .cashier {
+    margin-top: 6px !important;
+    padding-top: 6px !important;
+    border-top: 1px dashed #5eead4 !important;
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    color: #475569 !important;
+}
+
+/* Order / Tracking Number pill badge */
+.pos-receipt .tracking-number {
+    display: inline-block !important;
+    margin: 8px auto 2px !important;
+    padding: 3px 16px !important;
+    font-size: 22px !important;
+    font-weight: 800 !important;
+    color: #ffffff !important;
+    background: #0f766e !important;
+    border-radius: 999px !important;
+    letter-spacing: 1px !important;
+}
+
+/* Orderlines — clean gridded rows */
+.pos-receipt .order-container,
+.pos-receipt ul.orderlines {
+    border-top: 2px solid #0f766e !important;
+    border-bottom: 2px solid #0f766e !important;
+    margin: 6px 0 8px !important;
+    padding: 4px 0 !important;
+}
+
+.pos-receipt .orderline {
+    padding: 7px 6px !important;
+    border-bottom: 1px dashed #cbd5e1 !important;
+    border-radius: 0 !important;
+}
+
+.pos-receipt .orderline:last-child {
+    border-bottom: none !important;
+}
+
+.pos-receipt .orderline:nth-child(even) {
+    background: #f8fafc !important;
+}
+
+.pos-receipt .orderline .product-name {
+    font-weight: 700 !important;
+    color: #0f172a !important;
+    font-size: 12.5px !important;
+}
+
+.pos-receipt .orderline .price {
+    font-weight: 800 !important;
+    color: #0f766e !important;
+    font-size: 12.5px !important;
+}
+
+.pos-receipt .orderline .info-list {
+    font-size: 11px !important;
+    color: #475569 !important;
+    margin-top: 2px !important;
+}
+
+.pos-receipt .orderline .qty {
+    background: #f1f5f9 !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 4px !important;
+    padding: 0 5px !important;
+    font-weight: 700 !important;
+    color: #0f172a !important;
+}
+
+/* Taxes & Subtotal structured box */
+.pos-receipt .pos-receipt-taxes {
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 8px !important;
+    padding: 7px 10px !important;
+    margin: 6px 0 8px !important;
+    font-size: 12px !important;
+    color: #334155 !important;
+}
+
+.pos-receipt .pos-receipt-taxes > div.d-flex {
+    padding: 2px 0 !important;
+}
+
+/* Grand TOTAL highlighted bar */
+.pos-receipt .pos-receipt-amount.receipt-total {
+    background: #0f766e !important;
+    color: #ffffff !important;
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    padding: 8px 12px !important;
+    border-radius: 8px !important;
+    margin: 6px 0 8px !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+}
+
+.pos-receipt .pos-receipt-amount.receipt-total .pos-receipt-right-align {
+    float: none !important;
+    font-weight: 800 !important;
+    color: #fef3c7 !important;
+}
+
+/* Payment lines & change */
+.pos-receipt .paymentlines {
+    display: flex !important;
+    justify-content: space-between !important;
+    padding: 4px 10px !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    color: #1e293b !important;
+    border-bottom: 1px dashed #e2e8f0 !important;
+}
+
+.pos-receipt .paymentlines .pos-receipt-right-align {
+    float: none !important;
+}
+
+.pos-receipt .pos-receipt-amount.receipt-change {
+    background: #fffbeb !important;
+    border: 1px solid #fcd34d !important;
+    border-radius: 6px !important;
+    padding: 5px 10px !important;
+    margin-top: 6px !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    color: #92400e !important;
+    display: flex !important;
+    justify-content: space-between !important;
+}
+
+/* Footer — clean RTL-safe wrapping */
+.pos-receipt .pos-receipt-center-align {
+    margin-top: 10px !important;
+    padding-top: 8px !important;
+    border-top: 2px dashed #d97706 !important;
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    color: #334155 !important;
+    unicode-bidi: plaintext !important;
+    text-align: center !important;
+}
+
+.pos-receipt .pos-receipt-order-data {
+    margin-top: 6px !important;
+    font-size: 10.5px !important;
+    color: #64748b !important;
+    text-align: center !important;
+}
+
+/* Crisp 80mm thermal print support */
+@media print {
+    .pos-receipt {
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        border-left: none !important;
+        border-right: none !important;
+        padding: 4px 6px !important;
+    }
+    .pos-receipt .pos-receipt-amount.receipt-total,
+    .pos-receipt .tracking-number {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+}
