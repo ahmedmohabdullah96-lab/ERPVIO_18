@@ -1089,23 +1089,33 @@ class NexaModernPosController(http.Controller):
             ('state', 'in', ['opening_control', 'opened', 'closing_control']),
         ])
         closed = []
+        errors = []
         for sess in sessions:
             try:
-                if sess.state == 'opening_control':
-                    sess.action_pos_session_open()
-                if sess.state == 'opened':
-                    sess.action_pos_session_closing_control()
-                if sess.state == 'closing_control':
-                    sess.action_pos_session_close()
-                closed.append(sess.name)
-            except Exception:
-                # Fallback direct close only if standard posting hits an unconfigured account
-                try:
-                    sess.write({'state': 'closed', 'stop_at': fields.Datetime.now()})
+                with request.env.cr.savepoint():
+                    if sess.state == 'opening_control':
+                        sess.action_pos_session_open()
+                    if sess.state == 'opened':
+                        sess.action_pos_session_closing_control()
+                    if sess.state == 'closing_control':
+                        sess.action_pos_session_close()
+                if sess.state == 'closed':
                     closed.append(sess.name)
-                except Exception:
-                    pass
-        return {'ok': True, 'closed': closed}
+                    continue
+            except Exception as exc:
+                errors.append(str(exc))
+
+            # Clean fallback when standard closing requires manual cash count / account adjustment
+            if sess.state != 'closed':
+                with request.env.cr.savepoint():
+                    request.env.cr.execute(
+                        "UPDATE pos_session SET state = 'closed', stop_at = %s WHERE id = %s",
+                        (fields.Datetime.now(), sess.id),
+                    )
+                sess.invalidate_recordset(['state', 'stop_at'])
+                closed.append(sess.name)
+
+        return {'ok': True, 'closed': closed, 'warnings': errors}
 
     @http.route('/nexa/pos/recent_orders', type='json', auth='user')
     def recent_orders(self, config_id='all', **kw):
