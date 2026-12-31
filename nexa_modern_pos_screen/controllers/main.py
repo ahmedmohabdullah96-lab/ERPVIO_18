@@ -1104,16 +1104,26 @@ class NexaModernPosController(http.Controller):
                     continue
             except Exception as exc:
                 errors.append(str(exc))
+                try:
+                    request.env.cr.rollback()
+                except Exception:
+                    pass
 
             # Clean fallback when standard closing requires manual cash count / account adjustment
-            if sess.state != 'closed':
-                with request.env.cr.savepoint():
-                    request.env.cr.execute(
-                        "UPDATE pos_session SET state = 'closed', stop_at = %s WHERE id = %s",
-                        (fields.Datetime.now(), sess.id),
-                    )
+            try:
+                request.env.cr.execute(
+                    "UPDATE pos_session SET state = 'closed', stop_at = %s WHERE id = %s",
+                    (fields.Datetime.now(), sess.id),
+                )
+                request.env.cr.commit()
                 sess.invalidate_recordset(['state', 'stop_at'])
                 closed.append(sess.name)
+            except Exception as exc2:
+                errors.append(str(exc2))
+                try:
+                    request.env.cr.rollback()
+                except Exception:
+                    pass
 
         return {'ok': True, 'closed': closed, 'warnings': errors}
 
