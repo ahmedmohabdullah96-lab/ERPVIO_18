@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'NEXA FreshPOS — Modern All-in-One POS Screen',
-    'version': '18.0.1.0.0',
+    'version': '18.0.2.0.0',
     'category': 'Point of Sale',
-    'summary': 'Ultra-modern SaaS POS UI (/nexa/pos) with live clock, category pills, 5-column product grid, qty steppers, color-coded action grid, payment cards, and real Odoo product/order integration',
+    'summary': 'Sets the modern FreshPOS split-screen UI (/nexa/pos?config_id=X) as the default screen when opening ANY Odoo 18 POS session',
     'author': 'NEXA Retail Group',
     'depends': ['point_of_sale', 'product'],
     'data': [

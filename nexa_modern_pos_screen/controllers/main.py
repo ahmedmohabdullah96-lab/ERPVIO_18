@@ -99,18 +99,24 @@ MODERN_POS_HTML = r"""<!DOCTYPE html>
       font-weight: 800; font-size: 13px;
     }
 
-    /* ---- Main Split Layout ---- */
+    /* ---- Main Split Layout (Always side-by-side on standard screens) ---- */
     .workspace {
       display: grid;
-      grid-template-columns: 1fr 410px;
-      min-height: calc(100vh - 60px);
+      grid-template-columns: minmax(0, 1fr) clamp(320px, 32vw, 410px);
+      height: calc(100vh - 60px);
+      overflow: hidden;
     }
-    @media (max-width: 1100px) {
-      .workspace { grid-template-columns: 1fr; }
+    @media (max-width: 720px) {
+      .workspace { grid-template-columns: 1fr; height: auto; overflow: visible; }
     }
 
     /* ---- Left Products Pane ---- */
-    .left-pane { padding: 18px 20px 30px; background: #f9fafb; }
+    .left-pane {
+      padding: 14px 16px 24px;
+      background: #f9fafb;
+      height: 100%;
+      overflow-y: auto;
+    }
     .welcome-row {
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
       margin-bottom: 14px;
@@ -155,11 +161,11 @@ MODERN_POS_HTML = r"""<!DOCTYPE html>
       box-shadow: 0 2px 8px rgba(245, 158, 11, 0.18);
     }
 
-    /* 5-Column Product Grid */
+    /* 5-Column Responsive Product Grid */
     .products-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-      gap: 13px;
+      grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+      gap: 11px;
     }
     .p-card {
       background: #fff;
@@ -220,15 +226,13 @@ MODERN_POS_HTML = r"""<!DOCTYPE html>
     .right-pane {
       background: #ffffff;
       border-left: 1px solid var(--border);
-      padding: 16px 18px 20px;
+      padding: 12px 14px 14px;
       display: flex;
       flex-direction: column;
-      position: sticky;
-      top: 60px;
-      height: calc(100vh - 60px);
+      height: 100%;
       overflow-y: auto;
     }
-    .cart-items { flex: 1; overflow-y: auto; min-height: 120px; margin-bottom: 12px; }
+    .cart-items { flex: 1; overflow-y: auto; min-height: 90px; margin-bottom: 8px; }
     .cart-empty { text-align: center; color: #9ca3af; padding: 36px 10px; font-size: 13px; }
     .c-row {
       display: grid;
@@ -259,28 +263,28 @@ MODERN_POS_HTML = r"""<!DOCTYPE html>
       background: #f9fafb;
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 12px;
-      font-size: 12.5px;
+      padding: 7px 10px;
+      margin-bottom: 8px;
+      font-size: 12px;
     }
-    .s-line { display: flex; justify-content: space-between; padding: 4px 0; color: #374151; }
+    .s-line { display: flex; justify-content: space-between; padding: 2px 0; color: #374151; }
     .s-line.disc { color: #dc2626; font-weight: 700; }
     .s-line.grand {
-      margin-top: 6px; padding-top: 8px;
+      margin-top: 4px; padding-top: 6px;
       border-top: 1px solid var(--border);
-      font-size: 15px; font-weight: 900; color: #111827;
+      font-size: 14px; font-weight: 900; color: #111827;
     }
 
     /* 3x3 Vibrant Color-Coded Action Buttons */
     .actions-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-      margin-bottom: 14px;
+      gap: 6px;
+      margin-bottom: 10px;
     }
     .act-btn {
       border: none; color: #fff; border-radius: 7px;
-      padding: 8px 6px; font-size: 11.5px; font-weight: 700;
+      padding: 7px 4px; font-size: 11px; font-weight: 700;
       cursor: pointer; transition: filter 0.14s;
     }
     .act-btn:hover { filter: brightness(1.08); }
@@ -295,26 +299,26 @@ MODERN_POS_HTML = r"""<!DOCTYPE html>
     .a-red { background: #dc2626; }
 
     /* Payment Methods Row */
-    .pay-label { font-size: 12.5px; font-weight: 800; color: #111827; margin-bottom: 8px; }
+    .pay-label { font-size: 12px; font-weight: 800; color: #111827; margin-bottom: 6px; }
     .pay-methods {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 7px;
-      margin-bottom: 12px;
+      gap: 5px;
+      margin-bottom: 9px;
     }
     .pm-card {
       border: 1.5px solid var(--border);
       background: #fff;
       border-radius: 9px;
-      padding: 8px 4px;
+      padding: 6px 2px;
       text-align: center;
       cursor: pointer;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       color: #374151;
       transition: all 0.14s;
     }
-    .pm-card .ico { font-size: 18px; display: block; margin-bottom: 2px; }
+    .pm-card .ico { font-size: 16px; display: block; margin-bottom: 1px; }
     .pm-card.active {
       border-color: var(--teal);
       background: #f0fdfa;
@@ -439,7 +443,8 @@ MODERN_POS_HTML = r"""<!DOCTYPE html>
     let allProducts = [];
     let allCategories = [];
     let allStores = [];
-    let activeStore = 'all';
+    const urlParams = new URLSearchParams(window.location.search);
+    let activeStore = urlParams.get('config_id') || 'all';
     let activeCat = 'all';
     let searchTerm = '';
     let cart = [];
@@ -491,8 +496,8 @@ MODERN_POS_HTML = r"""<!DOCTYPE html>
       if (sel.options.length !== allStores.length + 1) {
         sel.innerHTML = '<option value="all">🏪 All Stores</option>' +
           allStores.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('');
-        sel.value = activeStore;
       }
+      sel.value = String(activeStore);
       renderCategories();
       renderProducts();
     }
