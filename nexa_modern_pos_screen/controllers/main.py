@@ -718,13 +718,12 @@ MODERN_POS_HTML = r"""<!DOCTYPE html>
         ? `<a href="/odoo/pos.session/${activeSessionInfo.id}" class="tb-btn purple" style="flex:1;justify-content:center;">Open Session #${esc(activeSessionInfo.name)} in Odoo</a>`
         : `<a href="/odoo/point-of-sale" class="tb-btn purple" style="flex:1;justify-content:center;">Go to POS Dashboard</a>`;
       document.getElementById('receiptContent').innerHTML = `
-        <h3>🔒 Close Session & Reset Screen</h3>
+        <h3>🔒 Close Session & Exit</h3>
         <div style="font-size:13px;color:#374151;margin-bottom:14px;">
-          This will clear the current cart, customer info, discount, shipping, and reset taxes to <b>14%</b>.
-          You can also open the Odoo session form to post closing entries to Accounting.
+          Closing will clear the current cart, customer info, discount, shipping, reset taxes to <b>14%</b>, and return to the <b>POS Dashboard</b>.
         </div>
         <div class="modal-actions" style="margin-bottom:8px;">
-          <button type="button" class="pay-btn" onclick="resetAndClose()">✓ Reset Screen Now</button>
+          <button type="button" class="pay-btn" onclick="resetAndClose()">🔒 Close & Exit</button>
           <button type="button" class="tb-btn dark" onclick="closeModal(false)">Cancel</button>
         </div>
         <div class="modal-actions">${sessLink}</div>`;
@@ -736,9 +735,8 @@ MODERN_POS_HTML = r"""<!DOCTYPE html>
       document.getElementById('custName').value = '';
       document.getElementById('custPhone').value = '';
       document.getElementById('searchInput').value = '';
-      closeModal(false);
-      renderCategories(); renderCart(); renderProducts();
-      showToast('Session screen reset cleanly', 'ok');
+      showToast('Closing session & returning to dashboard...', 'ok');
+      setTimeout(() => { window.location.href = '/odoo/point-of-sale'; }, 350);
     }
 
     /* ---- Show Real Odoo Orders ---- */
